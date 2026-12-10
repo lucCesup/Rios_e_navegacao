@@ -1,0 +1,27 @@
+[project]
+name = "rios-backend"
+version = "0.1.0"
+description = "API do App Rios e Navegação"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2",
+    "alembic>=1.14",
+    "pydantic-settings>=2.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "httpx2>=2.16",  # cliente do TestClient do Starlette
+    "pypdf>=4",  # scripts/tabua_marinha_para_json.py
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

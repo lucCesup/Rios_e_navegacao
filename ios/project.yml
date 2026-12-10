@@ -1,0 +1,79 @@
+name: AppRios
+options:
+  bundleIdPrefix: br.edu.pi3
+  developmentLanguage: pt-BR
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+
+targets:
+  AppRios:
+    type: application
+    platform: iOS
+    sources: [AppRios]
+    # Chave aninhada: não existe INFOPLIST_KEY_ para ela. O xcodegen gera o AppRios/Info.plist, que o Xcode
+    # mescla com as chaves INFOPLIST_KEY_* abaixo.
+    info:
+      path: AppRios/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: br.edu.pi3.AppRios
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Rios
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Para mostrar os terminais mais perto de você. A localização não sai do seu iPhone."
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "O app busca os horários no servidor do projeto, na rede local."
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+  AppRiosTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [AppRiosTests]
+    dependencies:
+      - target: AppRios
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: br.edu.pi3.AppRiosTests
+
+  AppRiosUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [AppRiosUITests]
+    dependencies:
+      - target: AppRios
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: br.edu.pi3.AppRiosUITests
+        # XCTest não combina com isolamento padrão no MainActor; os métodos de teste são @MainActor.
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+
+schemes:
+  AppRios:
+    build:
+      targets:
+        AppRios: all
+        AppRiosTests: [test]
+        AppRiosUITests: [test]
+    test:
+      targets: [AppRiosTests, AppRiosUITests]
+    run:
+      config: Debug
